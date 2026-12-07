@@ -193,6 +193,7 @@ export interface AiImageGenerationParams {
   style?: string | null;
   /** Max 50 characters. */
   size?: string | null;
+  aspect_ratio?: "1:1" | "3:2" | "2:3" | "3:4" | "4:3" | "4:5" | "5:4" | "9:16" | "16:9" | "21:9" | null;
   /** Range 1 to 4. */
   n?: number | null;
 }
@@ -490,7 +491,7 @@ export interface AiResource extends DynamicResource {
    *
    * Generate images from text prompts using advanced AI models.
    *
-   * `POST /ai/image-generation`, from 5 credits.
+   * `POST /ai/image-generation`, from 150 credits.
    */
   imageGeneration(params: AiImageGenerationParams, options?: RequestOptions): Promise<RSFlowHubResponse>;
   /**
@@ -570,7 +571,7 @@ export interface AiResource extends DynamicResource {
    *
    * Analyze text to determine if it is spam, promotional abuse, or malicious content.
    *
-   * `POST /ai/spam-detection`, from 1 credit.
+   * `POST /ai/spam-detection`, from 2 credits.
    */
   spamDetection(params: AiSpamDetectionParams, options?: RequestOptions): Promise<RSFlowHubResponse>;
   /**
@@ -845,7 +846,7 @@ export interface KnowledgeBasesCreateParams {
 
 /** Parameters of `client.knowledgeBases.createDocument()`. */
 export interface KnowledgeBasesCreateDocumentParams {
-  /** Max file size: 20480 KB. Allowed types: txt, md, json, csv, xml, pdf. */
+  /** Max file size: 10240 KB. Allowed types: txt, md, json, csv, xml, pdf. */
   file: Blob | Uint8Array;
   metadata?: Record<string, unknown> | null;
 }
