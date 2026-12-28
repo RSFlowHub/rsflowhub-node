@@ -9,6 +9,7 @@ export const operations: OperationMap = {
     usageSummary: ['GET', '/account/usage-summary'],
   },
   ai: {
+    blogGenerator: ['POST', '/ai/blog-generator'],
     chat: ['POST', '/ai/chat'],
     commentAnalyze: ['POST', '/ai/comment-analyze'],
     commentModerate: ['POST', '/ai/comment-moderate'],
@@ -29,6 +30,7 @@ export const operations: OperationMap = {
     reviewSummary: ['POST', '/ai/review-summary'],
     searchQueryParse: ['POST', '/ai/search-query-parse'],
     sentimentAnalysis: ['POST', '/ai/sentiment-analysis'],
+    seoMetaGenerator: ['POST', '/ai/seo-meta-generator'],
     spamDetection: ['POST', '/ai/spam-detection'],
     textSummarize: ['POST', '/ai/text-summarize'],
     ticketAnalyze: ['POST', '/ai/ticket-analyze'],

@@ -39,6 +39,29 @@ export interface AccountResource extends DynamicResource {
   usageSummary(options?: RequestOptions): Promise<RSFlowHubResponse>;
 }
 
+/** Parameters of `client.ai.blogGenerator()`. */
+export interface AiBlogGeneratorParams {
+  /** Max 200 characters. */
+  keyword: string;
+  content_type?: "article" | "how_to" | "listicle" | "video_script" | "youtube_description" | "product_description";
+  /** Range 50 to 2500. */
+  word_count?: number;
+  faq?: boolean;
+  /** Max 15 items. */
+  outline?: string[] | null;
+  /** Max 10 items. */
+  secondary_keywords?: string[] | null;
+  /** Max 3000 characters. */
+  notes?: string | null;
+  /** Max 50 characters. */
+  tone?: string | null;
+  /** Max 100 characters. */
+  audience?: string | null;
+  /** Max 40 characters. */
+  language?: string | null;
+  format?: "markdown" | "html";
+}
+
 /** Parameters of `client.ai.chat()`. */
 export interface AiChatParams {
   /** Max 15000 characters. */
@@ -193,6 +216,7 @@ export interface AiImageGenerationParams {
   style?: string | null;
   /** Max 50 characters. */
   size?: string | null;
+  aspect_ratio?: "1:1" | "3:2" | "2:3" | "3:4" | "4:3" | "4:5" | "5:4" | "9:16" | "16:9" | "21:9" | null;
   /** Range 1 to 4. */
   n?: number | null;
 }
@@ -304,6 +328,26 @@ export interface AiSentimentAnalysisParams {
   aspects?: string[];
 }
 
+/** Parameters of `client.ai.seoMetaGenerator()`. */
+export interface AiSeoMetaGeneratorParams {
+  /** Max 20000 characters. */
+  content?: string | null;
+  /** Max 300 characters. */
+  topic?: string | null;
+  /** Max 100 characters. */
+  keyword?: string | null;
+  page_type?: "article" | "product" | "category" | "landing_page" | "homepage" | "local_page" | null;
+  /** Max 60 characters. */
+  brand?: string | null;
+  /** Max 40 characters. */
+  language?: string | null;
+  /** Max 50 characters. */
+  tone?: string | null;
+  /** Range 1 to 5. */
+  variants?: number;
+  bullet_points?: boolean;
+}
+
 /** Parameters of `client.ai.spamDetection()`. */
 export interface AiSpamDetectionParams {
   /** Max 5000 characters. */
@@ -406,6 +450,14 @@ export interface AiTranslationParams {
 /** AI APIs: `client.ai`. */
 export interface AiResource extends DynamicResource {
   /**
+   * Blog Generator
+   *
+   * Write a full article, how-to guide, listicle, video script, YouTube or product description from one keyword.
+   *
+   * `POST /ai/blog-generator`, from 15 credits.
+   */
+  blogGenerator(params: AiBlogGeneratorParams, options?: RequestOptions): Promise<RSFlowHubResponse>;
+  /**
    * Chat Completion
    *
    * Standard conversational AI endpoint for interactive chat and assistant-like applications.
@@ -490,7 +542,7 @@ export interface AiResource extends DynamicResource {
    *
    * Generate images from text prompts using advanced AI models.
    *
-   * `POST /ai/image-generation`, from 5 credits.
+   * `POST /ai/image-generation`, from 150 credits.
    */
   imageGeneration(params: AiImageGenerationParams, options?: RequestOptions): Promise<RSFlowHubResponse>;
   /**
@@ -566,11 +618,19 @@ export interface AiResource extends DynamicResource {
    */
   sentimentAnalysis(params: AiSentimentAnalysisParams, options?: RequestOptions): Promise<RSFlowHubResponse>;
   /**
+   * SEO Meta Generator
+   *
+   * Write meta titles, descriptions, Open Graph text and product bullet points from a page or its topic.
+   *
+   * `POST /ai/seo-meta-generator`, from 2 credits.
+   */
+  seoMetaGenerator(params?: AiSeoMetaGeneratorParams, options?: RequestOptions): Promise<RSFlowHubResponse>;
+  /**
    * Spam Detection
    *
    * Analyze text to determine if it is spam, promotional abuse, or malicious content.
    *
-   * `POST /ai/spam-detection`, from 1 credit.
+   * `POST /ai/spam-detection`, from 2 credits.
    */
   spamDetection(params: AiSpamDetectionParams, options?: RequestOptions): Promise<RSFlowHubResponse>;
   /**
@@ -845,7 +905,7 @@ export interface KnowledgeBasesCreateParams {
 
 /** Parameters of `client.knowledgeBases.createDocument()`. */
 export interface KnowledgeBasesCreateDocumentParams {
-  /** Max file size: 20480 KB. Allowed types: txt, md, json, csv, xml, pdf. */
+  /** Max file size: 10240 KB. Allowed types: txt, md, json, csv, xml, pdf. */
   file: Blob | Uint8Array;
   metadata?: Record<string, unknown> | null;
 }
